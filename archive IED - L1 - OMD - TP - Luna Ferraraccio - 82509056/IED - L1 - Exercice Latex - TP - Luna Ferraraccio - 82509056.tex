@@ -1,0 +1,165 @@
+
+\documentclass[a4paper, 11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{minted}
+\usepackage{tikz}
+%J'ajoute ici des options pour pouvoir inclure des liens, notamment dans ma table des matières
+%En effet, je souhaite ajouter des liens cliquables qui me mènent aux sections qui m'intéressent
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+
+\begin{document}
+%J'ajoute une page de présentation pour cet exercice
+\begin{titlepage}
+   \begin{center}
+       \vspace*{1cm}
+	
+       \Huge
+       \textbf{Exercice 2.1 du cours d'Outils et Méthodologies de Développement}
+
+       \vspace{0.5cm}
+       \Large
+        Production d'un document Latex
+            
+       \vspace{1.5cm}
+
+       \textbf{Ferraraccio Luna}
+
+       \vfill
+            
+       \vspace{0.8cm}
+     %J'ai été inspirée par des exemples que j'ai pu voir en ligne et je décide d'ajouter un petit logo à ma page d'en-tête
+       \includegraphics[width=0.4\textwidth]{logo_ied.png}
+       
+       \Large 
+       Département Informatique\\
+       IED Paris8\\
+       France\\
+       2 décembre 2026
+            
+   \end{center}
+\end{titlepage}
+ 
+\tableofcontents
+%Je souhaite que mon sommaire ait sa propre page dédiée
+\newpage
+%Je crée ma première section contenant 2 sous-sections
+\section{Okami l'Akita Inu}
+\subsection{Qui est Okami}
+
+Okami est mon chien, né le 1er octobre 2024. Son anniversaire est à peine 2 jours avant le mien, nous sommes donc tous les deux du signe de la Balance.\par
+Okami a une robe couleur sable et non roux, comme on pourrait le croire à première vue. C'est un large gabarit pour sa race, son poids varie de 32kg en été à 34-35kg en hiver.\par
+C'est un chien qui est posé et contemplatif, en dehors des balades il passe le plus clair de son temps à dormir. Il n'aime pas beaucoup jouer avec des jouets pour chien, il préfère jouer à la bagarre à la place, soit avec ses maîtres, soit avec son ami Teto, le berger australien qui est le deuxième chien de la maison.\par
+Il ne s'entend pas avec les chiens qu'il ne connait pas, il a besoin de temps pour appréhender les nouvelles rencontres, tant canines qu'humaines.\par
+\subsection{Qui sont les Akita Inu}
+Les Akita Inu, la race d'Okami, sont des chiens originaires de la région nordique du Japon qui porte le même nom : Akita. Ce sont des chiens capables de supporter la neige et le froid avec leur poil dense ; ils muent deux fois par an (une fois à la saison froide, une fois à la saison chaude), mais ils ne perdent pas trop de poils le reste du temps.\par
+Ce sont des chiens de protection et de chasse : ils gardaient le village des samouraïs par exemple et les chasseurs se servaient d'eux pour la chasse à l'ours ou au sanglier. Ceci explique d'ailleurs leur tendance à ne pas s'entendre avec des chiens ou des humains qu'ils ne considèrent pas comme faisant partie de leur cercle.\par
+Ils sont depuis bientôt 100 ans classés Monument naturel national du Japon.\par
+
+\section{Devoir HTML/CSS rendu sur Okami}
+
+J'ai consacré le site de mon devoir d'HTML et CSS à mon chien Okami, voici des extraits de code :
+\subsection{Aperçu du code HTML}
+
+%Breaklines est là pour que les longues lignes ne débordent pas
+Tout d'abord en HTML :
+\begin{minted}[linenos,tabsize=2,breaklines]{html}
+<body>
+  <p>Voici une liste, non exhaustive, de ce que j'aime :</p>
+  <ul>
+    <li>Manger
+      <ul>
+        <li>Les nerfs de boeuf</li>
+        <li>Le canard séché</li>
+        <li>Les yaourts</li>
+        <li>La pizza</li>
+      </ul>
+    </li>
+    <li>Me reposer
+      <ul>
+        <li>Faire des pauses pour contempler mon environnement pendant la balade</li>
+        <li>Dormir</li>
+      </ul>
+    </li>
+    <li>Jouer
+      <ul>
+        <li>Jouer avec mon copain Teto</li>
+        <li>Partir en expedition avec mon copain Teto</li>
+        <li>Jouer à la bagarre avec mes maîtres</li>
+      </ul>
+    </li>  
+  </ul>
+  <p>Voici une vidéo retraçant mes expéditions et missions dans les mystérieuses Calanques marseillaises :</p>
+\end{minted}
+
+\subsection{Aperçu du code CSS}
+Et ensuite du CSS :
+\begin{minted}[linenos,tabsize=2,breaklines]{css}
+body {
+    background-color : #EDE7D6;
+    color: #B8202F;
+}
+
+.evidence {
+    color: #B8202F;
+    font-family: Anton;
+
+}
+
+div.navigation ul {  
+  list-style-type: none;
+  margin: 0;
+  padding: 0;}
+
+
+.highlight {
+    font-family: Anton;
+}
+\end{minted}
+
+\subsection{Table des préférés}
+
+Voici un tableau \cite{tables} des préférences d'Okami.
+
+\begin{center}
+\begin{tabular}{||c c c c||} 
+ \hline
+ Nourriture & Balades & Personnes & Copains \\ [0.5ex] 
+ \hline\hline
+ Pâtée de poulet & Calanques & Kevin & Teto \\ 
+ \hline
+ Chameau & Crêtes & Luna & Suki \\
+ \hline
+ Queue de boeuf & La rivière du Vigan & Thomas & Kefir \\
+ \hline
+ Pattes de lapin & La plage & Zoé & Tikka \\
+ \hline
+\end{tabular}
+\end{center}
+\subsection{Les relations d'Okami}
+%Je dessine un petit schéma avec TikZ : des noeuds (cercles/rectangles) reliés par des flèches
+\begin{center}
+\begin{tikzpicture}[sibling distance=8em,
+  every node/.style = {shape=rectangle, rounded corners,
+    draw, align=center,
+    top color=blue!20, bottom color=blue!20}]
+  \node {Okami}
+    child { node {Copains}
+      child { node {Teto\\Suki\\Kefir\\Tikka} } }
+    child { node {Nourriture} 
+      child { node {Pâtée de poulet\\Chameau\\Queue de boeuf\\Pattes de lapin} } }
+    child { node {Personnes}
+      child { node {Kevin\\Luna\\Thomas\\Zoé} } }
+    child { node {Balades}
+     child { node {Calanques\\Crêtes\\La rivière du Vigan\\La plage} } }
+;
+\end{tikzpicture}
+\end{center}
+ 
+\bibliographystyle{plain}
+\bibliography{biblio}
+\nocite{*}
+\end{document}
